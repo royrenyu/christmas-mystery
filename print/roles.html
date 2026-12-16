@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>角色卡 · 打印版</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="print-page">
+  <div class="wrap wrap-wide">
+    <div class="no-print" style="margin-bottom:14px;">
+      <button class="btn sm" onclick="window.print()">🖨 打印 / 另存为 PDF</button>
+      <span class="muted" style="margin-left:10px;">共 20 张角色卡，随机发放，激活码不区分大小写。</span>
+    </div>
+
+    <div class="print-sheet">
+      <h1>🎄 北极圣诞集团 · 年会失窃案 — 角色卡</h1>
+      <p class="sub">裁剪线以下每张为一位玩家：上方是公开身份，下方激活码用于在手机上解锁秘密档案。</p>
+      <div class="roles-grid" id="grid"></div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script>
+    (function () {
+      var grid = document.getElementById("grid");
+      var map = {};
+      Object.keys(DATA.ACTIVATION).forEach(function (code) {
+        map[DATA.ACTIVATION[code]] = code;
+      });
+      DATA.ROLES.forEach(function (r) {
+        var card = document.createElement("div");
+        card.className = "print-card";
+
+        var name = document.createElement("div");
+        name.className = "pc-name";
+        name.textContent = r.name;
+        card.appendChild(name);
+
+        var title = document.createElement("div");
+        title.className = "pc-title";
+        title.textContent = r.title;
+        card.appendChild(title);
+
+        var bio = document.createElement("div");
+        bio.className = "pc-bio";
+        bio.textContent = r.publicBio;
+        card.appendChild(bio);
+
+        var code = document.createElement("div");
+        code.className = "pc-code";
+        code.textContent = map[r.id];
+        card.appendChild(code);
+
+        grid.appendChild(card);
+      });
+    })();
+  </script>
+</body>
+</html>

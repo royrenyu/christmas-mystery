@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>主持人手册 · 打印版</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="print-page">
+  <div class="wrap wrap-wide">
+    <div class="no-print" style="margin-bottom:14px;">
+      <button class="btn sm" onclick="window.print()">🖨 打印 / 另存为 PDF</button>
+      <span class="muted" style="margin-left:10px;">⚠️ 本手册含全部真相，请勿让玩家看到。</span>
+    </div>
+
+    <div class="print-sheet print-manual">
+      <h1>🎄 北极圣诞集团 · 年会失窃案 — 主持人手册（机密）</h1>
+      <p class="sub">总时长约 60 分钟 · 21 人 = 1 主持人 + 20 玩家</p>
+
+      <h3>一、三幕流程</h3>
+      <ol>
+        <li><b>第一幕 · 入戏（10 分钟）</b>：随机发放 20 张角色卡 → 玩家手机打开站点、输入激活码看秘密档案 → 主持人投屏「案件简报」。</li>
+        <li><b>第二幕 · 取证（30 分钟）</b>：按 3 轮解锁公共线索（第 1 轮 3 条、第 2 轮 3 条、第 3 轮 2 条），玩家自由交谈交换私人线索。建议动线：先 4 组 × 5 人内部对质，再跨组走动。</li>
+        <li><b>第三幕 · 投票揭晓（20 分钟）</b>：每人投票指认「谁偷走了礼物袋」→ 主持人汇总 → 揭晓真相与反转彩蛋。</li>
+      </ol>
+
+      <h3>二、角色卡 · 激活码对照表</h3>
+      <div id="codes"></div>
+
+      <h3>三、公共线索（按轮次解锁）</h3>
+      <div id="clues"></div>
+
+      <h3>四、真相（最后揭晓）</h3>
+      <div id="truth"></div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script>
+    (function () {
+      var d = window.__d;
+      var map = {};
+      Object.keys(DATA.ACTIVATION).forEach(function (code) {
+        map[DATA.ACTIVATION[code]] = code;
+      });
+
+      // 激活码对照表
+      var codesBox = document.getElementById("codes");
+      DATA.ROLES.forEach(function (r) {
+        var line = document.createElement("div");
+        line.className = "role-line";
+        line.innerHTML = "<b>" + r.name + "</b>（" + r.title + "）— 激活码 " + map[r.id];
+        codesBox.appendChild(line);
+      });
+
+      // 公共线索
+      var cluesBox = document.getElementById("clues");
+      DATA.PUBLIC_CLUES.forEach(function (c, i) {
+        var p = document.createElement("p");
+        p.innerHTML = "<b>第 " + c.round + " 轮 · " + d(c.title) + "</b>：" + d(c.text);
+        cluesBox.appendChild(p);
+      });
+
+      // 真相
+      var truthBox = document.getElementById("truth");
+      truthBox.innerHTML =
+        '<div class="truth">' +
+        '<p><b>真凶（藏袋人）：</b>' + d(DATA.TRUTH.culprit) + '</p>' +
+        '<p><b>幕后反派：</b>' + d(DATA.TRUTH.mastermind) + '</p>' +
+        '<p><b>反转彩蛋：</b>' + d(DATA.TRUTH.twist) + '</p>' +
+        '<p><b>真相时间线：</b>' + d(DATA.TRUTH.timeline) + '</p>' +
+        '</div>';
+    })();
+  </script>
+</body>
+</html>

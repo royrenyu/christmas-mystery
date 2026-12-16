@@ -1,0 +1,390 @@
+/* ===== 圣诞剧本杀《北极圣诞集团·年会失窃案》样式 ===== */
+
+:root {
+  --red: #c0392b;
+  --red-deep: #8e2418;
+  --green: #1b5e20;
+  --green-deep: #0f3d15;
+  --gold: #f2c14e;
+  --cream: #fdf6ec;
+  --ink: #2b1f16;
+  --muted: #8a7a68;
+  --card: #ffffff;
+  --line: #e8dcc8;
+  --shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(242, 193, 78, 0.25), transparent 42%),
+    radial-gradient(circle at 85% 20%, rgba(192, 57, 43, 0.18), transparent 45%),
+    linear-gradient(160deg, #123c17 0%, #1b5e20 55%, #0f3d15 100%);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+/* 雪花飘落背景 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,0.7), transparent 50%),
+    radial-gradient(2px 2px at 34% 68%, rgba(255,255,255,0.5), transparent 50%),
+    radial-gradient(3px 3px at 56% 12%, rgba(255,255,255,0.6), transparent 50%),
+    radial-gradient(2px 2px at 72% 42%, rgba(255,255,255,0.45), transparent 50%),
+    radial-gradient(2px 2px at 88% 78%, rgba(255,255,255,0.55), transparent 50%),
+    radial-gradient(3px 3px at 44% 90%, rgba(255,255,255,0.4), transparent 50%),
+    radial-gradient(2px 2px at 8% 86%, rgba(255,255,255,0.5), transparent 50%),
+    radial-gradient(2px 2px at 92% 8%, rgba(255,255,255,0.6), transparent 50%);
+  opacity: 0.9;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+.wrap-wide {
+  max-width: 1080px;
+}
+
+/* ===== 顶部标题 ===== */
+.header {
+  text-align: center;
+  color: #fff;
+  margin: 8px 0 22px;
+}
+
+.header .badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffe9c2;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.header h1 .t {
+  color: var(--gold);
+}
+
+.header p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #d9e7d6;
+}
+
+/* ===== 卡片 ===== */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 22px 20px;
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: var(--red-deep);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 15px;
+  color: var(--green);
+}
+
+.muted { color: var(--muted); font-size: 13px; }
+
+/* ===== 表单 ===== */
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 20px;
+  letter-spacing: 3px;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  text-transform: uppercase;
+  transition: border-color 0.15s;
+}
+input:focus { border-color: var(--green); }
+
+.btn {
+  display: inline-block;
+  width: 100%;
+  padding: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(192, 57, 43, 0.35);
+  transition: transform 0.08s, filter 0.15s;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: translateY(1px); }
+.btn.green { background: linear-gradient(135deg, #2e8b34 0%, var(--green-deep) 100%); box-shadow: 0 4px 14px rgba(27, 94, 32, 0.35); }
+.btn.gold { background: linear-gradient(135deg, #f5d06a 0%, #c98a1b 100%); color: #4a3207; box-shadow: 0 4px 14px rgba(201, 138, 27, 0.35); }
+.btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); box-shadow: none; }
+.btn.sm { width: auto; padding: 8px 16px; font-size: 14px; }
+
+.err {
+  color: #b3261e;
+  background: #fdecea;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+/* ===== 角色页 ===== */
+.role-head {
+  text-align: center;
+  padding-bottom: 6px;
+  border-bottom: 2px dashed var(--line);
+  margin-bottom: 14px;
+}
+.role-head .emoji { font-size: 52px; display: block; }
+.role-head .name { font-size: 26px; font-weight: 800; color: var(--red-deep); margin-top: 6px; }
+.role-head .title { font-size: 14px; color: var(--green); font-weight: 600; }
+.role-head .bio { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+.section { margin-bottom: 14px; }
+.section .label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.section .body {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 15px;
+}
+.section.secret .body { background: #fdf0ef; border-color: #f0c4c0; }
+.section.hidden .body { background: #fff7e6; border-color: #f0dcb0; }
+.section.clue .body { background: #eef6ee; border-color: #cfe3cf; }
+.section .body ul { margin: 0; padding-left: 18px; }
+.section .body li { margin: 4px 0; }
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.tag.pub { background: #e3f0e3; color: #1b5e20; }
+.tag.pri { background: #fde3e0; color: #b3261e; }
+.tag.hid { background: #fdf0d0; color: #9a6b06; }
+
+.foot {
+  text-align: center;
+  color: #d9e7d6;
+  font-size: 12px;
+  margin-top: 24px;
+}
+
+/* ===== 主持人控制台 ===== */
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.tab {
+  flex: 1;
+  min-width: 90px;
+  padding: 10px 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.tab.active { background: var(--gold); color: #4a3207; border-color: var(--gold); }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+table.codes { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.codes th, table.codes td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 6px;
+  text-align: left;
+}
+table.codes th { color: var(--muted); font-size: 12px; letter-spacing: 1px; }
+table.codes td.code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 1px; color: var(--red-deep); }
+
+.act-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.act-row .num {
+  flex: 0 0 auto;
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  background: var(--green); color: #fff;
+  border-radius: 50%; font-weight: 800;
+}
+.act-row .info { flex: 1; }
+.act-row .info b { display: block; }
+.act-row .info span { font-size: 12px; color: var(--muted); }
+
+.clue-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.clue-card .round-tag {
+  font-size: 11px; font-weight: 700; color: #fff;
+  background: var(--green); padding: 1px 8px; border-radius: 999px;
+}
+.clue-card.locked .clue-title, .clue-card.locked .clue-text { color: var(--muted); }
+.clue-card.revealed { border-color: var(--gold); background: #fffdf5; }
+.clue-title { font-weight: 700; margin-top: 6px; }
+.clue-text { font-size: 14px; margin-top: 4px; }
+.lock-hint { font-size: 12px; color: var(--muted); }
+
+.truth-box {
+  border: 2px solid var(--red);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.truth-box h3 { margin: 0 0 8px; color: var(--red-deep); }
+.truth-box .k { font-weight: 700; color: var(--red-deep); }
+
+/* ===== 投屏模式 ===== */
+body.board-mode .wrap { max-width: 960px; }
+.board {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 30px 32px;
+  min-height: 70vh;
+}
+.board h1 { text-align: center; color: var(--red-deep); font-size: 34px; margin: 0 0 4px; }
+.board .sub { text-align: center; color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+.board .act-banner {
+  text-align: center;
+  background: var(--green);
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 18px;
+  font-weight: 800;
+  display: inline-block;
+  margin: 0 auto 18px;
+}
+.board .clue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.board .clue-card { font-size: 15px; }
+
+/* ===== 打印视图 ===== */
+body.print-page { background: #fff; color: #000; }
+body.print-page::before { display: none; }
+body.print-page .wrap { max-width: 1080px; }
+
+@media print {
+  body { background: #fff !important; color: #000; }
+  body::before { display: none; }
+  .no-print { display: none !important; }
+  .print-card, .print-sheet { box-shadow: none !important; page-break-inside: avoid; }
+}
+
+.print-sheet { background: #fff; color: #000; padding: 4px 0; }
+.print-sheet h1 { font-size: 22px; margin: 0 0 4px; color: var(--red-deep); }
+.print-sheet .sub { color: #555; margin-bottom: 16px; font-size: 13px; }
+
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.print-card {
+  border: 1.5px solid #ccc;
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 150px;
+  background: #fff;
+}
+.print-card .pc-name { font-size: 16px; font-weight: 800; color: var(--red-deep); }
+.print-card .pc-title { font-size: 12px; color: var(--green); font-weight: 600; }
+.print-card .pc-bio { font-size: 11px; color: #444; margin-top: 6px; line-height: 1.5; }
+.print-card .pc-code {
+  margin-top: 10px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #fff;
+  background: var(--red);
+  border-radius: 6px;
+  padding: 4px 8px;
+  display: inline-block;
+}
+
+.print-manual .role-line { font-size: 13px; border-bottom: 1px solid #eee; padding: 6px 0; }
+.print-manual .role-line b { color: var(--red-deep); }
+.print-manual h3 { color: var(--green); margin: 16px 0 6px; }
+.print-manual .truth { border: 2px solid var(--red); border-radius: 8px; padding: 12px; }
+.print-manual p, .print-manual li { font-size: 13px; }
+
+/* ===== 移动端 ===== */
+@media (max-width: 480px) {
+  .header h1 { font-size: 21px; }
+  .roles-grid { grid-template-columns: repeat(2, 1fr); }
+  .card { padding: 18px 16px; }
+  .role-head .name { font-size: 22px; }
+  input[type="text"], input[type="password"] { font-size: 18px; }
+}
