@@ -1,0 +1,9 @@
+# 测试/截图产物
+_shots/
+.e2e-profile/
+.shot-profile/
+_prof/
+
+# 系统
+.DS_Store
+Thumbs.db
