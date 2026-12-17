@@ -58,6 +58,7 @@ async function shot(cdp, file) {
 
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
+  fs.rmSync(UDD, { recursive: true, force: true });
   const chrome = spawn(CHROME, ["--headless=new", "--disable-gpu", "--no-sandbox", `--remote-debugging-port=${PORT}`, `--user-data-dir=${UDD}`, "about:blank"], { stdio: "ignore" });
   try {
     for (let i = 0; i < 60; i++) { try { await getJSON(`http://127.0.0.1:${PORT}/json/version`); break; } catch (e) { await sleep(300); } }

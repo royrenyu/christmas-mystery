@@ -237,13 +237,13 @@ input:focus { border-color: var(--green); }
   font-size: 14px;
   font-weight: 700;
   text-align: center;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--ink);
+  background: #f6efe1;
+  border: 1px solid var(--line);
   border-radius: 10px;
   cursor: pointer;
 }
-.tab.active { background: var(--gold); color: #4a3207; border-color: var(--gold); }
+.tab.active { background: var(--red); color: #fff; border-color: var(--red); }
 
 .panel { display: none; }
 .panel.active { display: block; }

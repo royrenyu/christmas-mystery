@@ -97,6 +97,7 @@ async function navigate(cdp, url) {
 }
 
 async function main() {
+  fs.rmSync(UDD, { recursive: true, force: true }); // 每次运行用全新 profile，避免 localStorage/缓存残留
   const chrome = spawn(
     CHROME,
     ["--headless=new", "--disable-gpu", "--no-sandbox", `--remote-debugging-port=${PORT}`, `--user-data-dir=${UDD}`, "about:blank"],
@@ -143,6 +144,10 @@ async function main() {
     await sleep(120);
     let hostTxt = await evalJS(cdp, `document.querySelector('#console').innerText`);
     ok("主持人密码登录进入控制台", hostTxt.includes("发卡核对") && hostTxt.includes("流程与线索"));
+
+    // 非高亮页签（索引 1 = 流程与线索）文字颜色必须非白，防止白底白字导致不可见
+    const tabColor = await evalJS(cdp, `getComputedStyle(document.querySelectorAll('#console .tab')[1]).color`);
+    ok("主持人页签文字可见（非白字）", tabColor !== "rgb(255, 255, 255)");
 
     // 4) 发卡核对页显示 20 个激活码
     let codesTxt = await evalJS(cdp, `document.querySelector('#console .panel.active').innerText`);
