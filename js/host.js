@@ -77,7 +77,7 @@
     // 顶栏
     var header = el("div", "header");
     header.appendChild(el("div", "h1", "🎛️ 主持人控制台"));
-    header.appendChild(el("p", "", "北极圣诞集团 · 年会失窃案"));
+    header.appendChild(el("p", "", "北极圣诞集团 · 礼物失窃案"));
     root.appendChild(header);
 
     var bar = el("div", "card");
@@ -228,7 +228,7 @@
 
     var tip = el("div", "card");
     tip.style.background = "#fff7e6";
-    tip.appendChild(el("p", "muted", "提示：真凶（藏袋人）在 20 个角色里，投票目标是「礼物袋管理员」；但真相揭晓时另有反转。"));
+    tip.appendChild(el("p", "muted", "提示：真凶（藏袋人）在 20 个角色里，投票目标是「仓库精灵」；但真相揭晓时另有反转。"));
     panel.appendChild(tip);
   }
 
@@ -263,7 +263,7 @@
     board.innerHTML = "";
 
     var act = ACTS[state.act - 1];
-    board.appendChild(el("h1", "", "北极圣诞集团 · 年会失窃案"));
+    board.appendChild(el("h1", "", "北极圣诞集团 · 礼物失窃案"));
 
     var sub = el("p", "sub");
     sub.textContent = "第 " + act.n + " 幕 · " + act.name + "（" + act.time + "）";

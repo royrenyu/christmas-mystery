@@ -171,8 +171,8 @@ async function main() {
     await evalJS(cdp, `document.querySelectorAll('#console .tab')[3].click()`);
     await sleep(80);
     let truthTxt = await evalJS(cdp, `document.querySelector('#console .panel.active').innerText`);
-    ok("揭晓页显示真凶", truthTxt.includes("礼物袋管理员"));
-    ok("揭晓页显示幕后反派", truthTxt.includes("CFO"));
+    ok("揭晓页显示真凶", truthTxt.includes("仓库精灵"));
+    ok("揭晓页显示幕后反派", truthTxt.includes("财神"));
 
     // 8) 打印页
     for (const p of ["print/roles.html", "print/host.html", "print/clues.html"]) {
