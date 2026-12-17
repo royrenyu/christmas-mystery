@@ -35,6 +35,7 @@ const out = {
     twist: enc(src.TRUTH.twist),
     timeline: enc(src.TRUTH.timeline),
   },
+  BACKSTORY: src.BACKSTORY,
 };
 
 const header = `// 本文件由 tools/build-data.js 自动生成，请勿手改。

@@ -30,7 +30,7 @@
   var ACTS = [
     { n: 1, name: "入戏", time: "约 10 分钟", desc: "发角色卡 → 玩家输码看秘密 → 投屏案件简报" },
     { n: 2, name: "取证", time: "约 30 分钟", desc: "按 3 轮解锁公共线索，玩家自由交谈交换线索" },
-    { n: 3, name: "投票揭晓", time: "约 20 分钟", desc: "每人投票 → 揭晓真相与反转彩蛋" },
+    { n: 3, name: "投票揭晓", time: "约 20 分钟", desc: "每人投票 → 揭晓真相" },
   ];
 
   /* ===== 密码门 ===== */
@@ -188,7 +188,7 @@
     });
 
     panel.appendChild(el("h2", "", "🔎 公共线索（点击解锁/收起）"));
-    panel.appendChild(el("p", "muted", "按轮次逐条解锁投屏；第 3 轮两条是反转伏笔，最后再放。"));
+    panel.appendChild(el("p", "muted", "按轮次逐条解锁投屏；第 3 轮最后再放。"));
 
     DATA.PUBLIC_CLUES.forEach(function (c, i) {
       var revealed = state.unlocked.indexOf(i) >= 0;
@@ -222,14 +222,9 @@
     [
       "进入第三幕，宣布：现在每人指认「谁偷走了礼物袋」并写下一个名字。",
       "投票方式任选：手机私信主持人 / 传纸条 / 举手计数，由主持人汇总。",
-      "主持人公布得票最高者，再回到「揭晓」页公布真相与反转彩蛋。",
+      "主持人公布得票最高者，再回到「揭晓」页公布真相。",
     ].forEach(function (t) { ol.appendChild(el("li", "", t)); });
     panel.appendChild(ol);
-
-    var tip = el("div", "card");
-    tip.style.background = "#fff7e6";
-    tip.appendChild(el("p", "muted", "提示：真凶（藏袋人）在 20 个角色里，投票目标是「仓库精灵」；但真相揭晓时另有反转。"));
-    panel.appendChild(tip);
   }
 
   /* 揭晓 */
@@ -271,6 +266,12 @@
 
     var banner = el("div", "act-banner", "🎬 " + act.name + " · " + act.desc);
     board.appendChild(banner);
+
+    // 开场背景故事（常驻，主持人开场念）
+    var story = el("div", "story");
+    story.appendChild(el("div", "story-title", "🎄 开场背景"));
+    story.appendChild(el("div", "story-text", DATA.BACKSTORY));
+    board.appendChild(story);
 
     // 案件简报常驻
     var brief = el("div", "clue-card");

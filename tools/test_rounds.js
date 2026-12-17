@@ -73,7 +73,7 @@ async function main() {
     console.log(boardTxt);
 
     // 校验关键线索都出现在大屏上
-    const expect = ["第 2 轮", "第 3 轮", "监控录像", "冷库痕迹", "财务异常", "关键物证", "反转线索"];
+    const expect = ["第 2 轮", "第 3 轮", "监控录像", "冷库痕迹", "财务异常", "关键物证", "调包清单"];
     const missing = expect.filter((e) => !boardTxt.includes(e));
     console.log("=== 校验 ===");
     console.log(missing.length ? "❌ 缺失: " + missing.join("、") : "✅ 第二、三轮线索均已出现在投屏大屏");
